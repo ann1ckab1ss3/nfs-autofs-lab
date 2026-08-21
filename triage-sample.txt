@@ -1,0 +1,28 @@
+NFS/autofs triage report
+Generated: 2026-08-21T20:00:00Z
+Host: client01.lab.example
+Path: /net/projects/demo
+Server: nfs01.lab.example
+
+## Path state
+$ findmnt -T /net/projects/demo
+TARGET             SOURCE                                      FSTYPE OPTIONS
+/net/projects/demo nfs01.lab.example:/srv/nfs/projects/demo   nfs4   rw,relatime
+
+## Autofs service
+$ systemctl is-active autofs
+active
+
+## Name resolution and route
+$ getent hosts nfs01.lab.example
+192.0.2.10 nfs01.lab.example
+
+## NFS reachability
+TCP/2049: reachable
+
+## Active NFS mounts
+$ findmnt -t nfs,nfs4
+TARGET             SOURCE                                      FSTYPE OPTIONS
+/net/projects/demo nfs01.lab.example:/srv/nfs/projects/demo   nfs4   rw,relatime
+
+This sample uses synthetic lab data and documentation-only addresses.

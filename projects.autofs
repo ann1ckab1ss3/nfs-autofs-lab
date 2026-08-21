@@ -1,0 +1,3 @@
+# Copy to /etc/auto.master.d/projects.autofs on client01.
+# Indirect map: accessing /net/projects/<key> triggers the matching map entry.
+/net/projects /etc/auto.projects --timeout=60
